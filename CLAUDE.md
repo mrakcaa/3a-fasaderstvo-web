@@ -87,3 +87,22 @@ ganz Slowenien.
   inhalt/konkurenca-oblak-cenik.md und gehören nicht auf die Website.
 - Offene Fragen an den Inhaber: eigene m2-Preise, Gerüstsatz, Systemgarantie,
   MwSt.-Satz, EKO sklad (Antragshilfe ja/nein), Thermografie, Fensterbänke.
+
+## Freigabe durch den Inhaber (Stand 05.12.2026)
+Diese Inhalte stehen auf der Seite, muss Fahrudin aber fachlich bestätigen:
+- Fassadenaufbau in sieben Schichten (src/components/Sloji.astro) –
+  Reihenfolge und Bezeichnungen passend zum verwendeten System?
+- Strukturen und Granulationen (src/components/Videz.astro) – bietet ihr
+  zaribano und zaglajeno an? Die Farbfelder sind nur Beispiele und stehen
+  ausdrücklich so auf der Seite.
+- „Kaj piše v naši ponudbi" (src/pages/index.astro) – enthalten eure
+  Angebote wirklich Aufmaß, Leistungsverzeichnis, Einzelpreise und Termin?
+- Zitat „Za nas to ni le ime, ampak osebna zaveza." mit Namensnennung
+  Fahrudin Coralic – Schreibweise des Nachnamens prüfen (Čoralić?).
+
+## Was der Startseite noch fehlt
+- Kundenstimmen: der stärkste Hebel überhaupt, darf aber nicht erfunden
+  werden. Zwei bis drei echte Stimmen mit Vorname und Ort genügen.
+- Vorher-Nachher-Paare vom selben Objekt. Im Fassadenbau das Bild, das
+  am besten verkauft.
+- Teamfoto; solange es fehlt, steht dort das Zitat des Inhabers.

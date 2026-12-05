@@ -33,7 +33,8 @@ const strukture = [
 ];
 ---
 
-<section id="videz" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+<section id="videz" class="bg-grafit-50 py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4">
   <div class="max-w-2xl">
     <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">
       Videz fasade izberete vi
@@ -67,7 +68,7 @@ const strukture = [
   <div class="mt-12 grid gap-6 sm:grid-cols-3">
     {
       strukture.map((s) => (
-        <div class="border border-grafit-100 bg-grafit-50 p-6">
+        <div class="border border-grafit-100 bg-white p-6">
           <div class="mb-4 h-1 w-10 bg-zlato-500" aria-hidden="true" />
           <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
             {s.naslov}
@@ -80,8 +81,9 @@ const strukture = [
 
   <p class="mt-8 text-grafit-700">
     Kateri zaključni omet je primeren za vašo hišo &ndash; silikatni, silikonski ali
-    akrilni &ndash; vam razložimo ob ogledu. Razlike smo opisali tudi med
+    akrilni &ndash; vam razložimo ob ogledu. Razlike smo opisali tudi med{' '}
     <a href="/pogosta-vprasanja/" class="font-semibold text-zlato-600 underline">
       pogostimi vprašanji</a>.
   </p>
+  </div>
 </section>

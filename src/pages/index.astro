@@ -1,16 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import logo from '../assets/logo-3a.png';
 import objekt01 from '../assets/objekt-01.jpg';
 import { storitve } from '../data/storitve';
+import { podjetje } from '../data/podjetje';
 import Obrazec from '../components/Obrazec.astro';
+import Ikona from '../components/Ikona.astro';
+import Sloji from '../components/Sloji.astro';
+import Videz from '../components/Videz.astro';
 
-const telefon = '+386 70 207 771';
-const telefonPrikaz = '070 207 771';
-const telefonHref = 'tel:+38670207771';
-const email = 'info@3a-fasaderstvo.si';
-const sedez = 'Škofja Loka';
+const telefon = podjetje.telefon;
+const telefonPrikaz = podjetje.telefonPrikaz;
+const telefonHref = podjetje.telefonHref;
+const email = podjetje.epostaNaslov;
+const sedez = podjetje.sedez;
 
 // Ablauf der Zusammenarbeit - alle Punkte stammen aus den Angaben des Inhabers
 const koraki = [
@@ -32,6 +35,14 @@ const koraki = [
   },
 ];
 
+// TODO Fahrudin: bestaetigen, dass eure Angebote genau diese vier Punkte enthalten
+const ponudbaVsebuje = [
+  'Natančne izmere, opravljene na objektu',
+  'Popis del in uporabljenih materialov',
+  'Ceno po postavkah, brez skritih dodatkov',
+  'Predviden rok začetka in zaključka del',
+];
+
 // Antworten bewusst nur aus bekannten Angaben - keine technischen Behauptungen
 const vprasanja = [
   {
@@ -51,7 +62,6 @@ const vprasanja = [
     o: 'Okolico hiše pred začetkom del skrbno zaščitimo, po zaključku pa gradbišče pospravimo za seboj.',
   },
 ];
-
 
 const razlogi = [
   {
@@ -90,12 +100,12 @@ const opisStrani =
 const shema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
-  name: '3A FASADERSTVO d. o. o.',
-  slogan: 'Kakovost v vsakem sloju.',
+  name: podjetje.ime,
+  slogan: podjetje.slogan,
   description: opisStrani,
   telephone: telefon,
   email: email,
-  url: 'https://3a-fasaderstvo.si',
+  url: podjetje.spletnaStran,
   areaServed: { '@type': 'Country', name: 'Slovenija' },
   address: {
     '@type': 'PostalAddress',
@@ -114,191 +124,265 @@ const shema = {
 ---
 
 <Layout naslov={naslovStrani} opis={opisStrani} shema={[shema, shemaVprasanj]}>
+  <!-- Uvod: Foto traegt die Seite, Text liegt darauf -->
+  <section class="relative overflow-hidden bg-grafit-900">
+    <Image
+      src={objekt01}
+      alt="Enodružinska hiša z novo fasado, ki jo je izvedlo 3A fasaderstvo"
+      widths={[768, 1200, 1600]}
+      sizes="100vw"
+      class="absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[65%_center]"
+      loading="eager"
+      fetchpriority="high"
+    />
 
-    <!-- Uvod -->
-    <section class="relative overflow-hidden bg-grafit-900">
-      <Image
-        src={objekt01}
-        alt="Enodružinska hiša z novo fasado, ki jo je izvedlo 3A fasaderstvo"
-        widths={[768, 1200, 1600]}
-        sizes="100vw"
-        class="absolute inset-0 h-full w-full object-cover object-[65%_center]"
-        loading="eager"
-        fetchpriority="high"
-      />
+    <div class="absolute inset-0 bg-grafit-900/20" aria-hidden="true"></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-grafit-900 via-grafit-900/55 to-grafit-900/10 sm:bg-gradient-to-r sm:from-grafit-900 sm:via-grafit-900/70 sm:to-transparent"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="tekstura absolute inset-0" aria-hidden="true"></div>
 
-      <div class="absolute inset-0 bg-grafit-900/25" aria-hidden="true"></div>
-      <div
-        class="absolute inset-0 bg-gradient-to-r from-grafit-900 via-grafit-900/70 to-transparent"
-        aria-hidden="true"
-      >
-      </div>
-      <div class="tekstura absolute inset-0" aria-hidden="true"></div>
-
-      <div class="relative mx-auto max-w-6xl px-4 py-20 sm:py-28 lg:py-36">
-        <div class="max-w-2xl">
-          <p class="mb-5 inline-flex items-center gap-2 border-l-4 border-zlato-500 bg-white/5 px-4 py-2 font-display text-sm font-semibold tracking-[0.18em] text-zlato-400 uppercase">
-            Več kot 10 let izkušenj na terenu
-          </p>
-
-          <h1 class="font-display text-5xl leading-[0.95] font-bold tracking-tight text-white uppercase sm:text-7xl">
-            Fasade in toplotna izolacija
-            <span class="block text-zlato-500">po vsej Sloveniji</span>
-          </h1>
-
-          <p class="mt-5 text-lg text-grafit-100">
-            Uigrana ekipa preverjenih mojstrov vašemu domu prinaša vrhunsko toplotno
-            izolacijo, dolgotrajno zaščito in brezhiben videz.
-          </p>
-
-          <p class="mt-3 text-base text-zlato-400 italic">Kakovost v vsakem sloju.</p>
-
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={telefonHref}
-              class="hidden items-center justify-center bg-zlato-500 px-6 py-3.5 sm:inline-flex text-base font-display font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
-            >
-              Pokličite {telefonPrikaz}
-            </a>
-            <a
-              href="#kontakt"
-              class="inline-flex items-center justify-center border border-white/25 px-6 py-3.5 font-display text-base font-bold tracking-[0.12em] text-white uppercase transition hover:border-zlato-500 hover:bg-white/5 hover:text-zlato-400"
-            >
-              Brezplačen ogled objekta
-            </a>
-          </div>
-
-          <p class="mt-5 text-sm text-grafit-100/70">
-            Delujemo po vsej Sloveniji &middot; brezplačen ogled objekta in priprava
-            ponudbe &middot; ponedeljek&ndash;petek, 7.00&ndash;17.00
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zaupanje -->
-    <section class="border-b border-grafit-100 bg-grafit-50">
-      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 py-8 text-center sm:grid-cols-4">
-        <div class="px-2">
-          <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">10+</p>
-          <p class="mt-1 text-sm text-grafit-700">let izkušenj</p>
-        </div>
-        <div class="px-2">
-          <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">
-            Slovenija
-          </p>
-          <p class="mt-1 text-sm text-grafit-700">celotno območje</p>
-        </div>
-        <div class="px-2">
-          <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">Dogovorjeni</p>
-          <p class="mt-1 text-sm text-grafit-700">roki</p>
-        </div>
-        <div class="px-2">
-          <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">Čisto</p>
-          <p class="mt-1 text-sm text-grafit-700">gradbišče</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Storitve -->
-    <section id="storitve" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">
-        Naše storitve
-      </h2>
-      <p class="mt-3 max-w-2xl text-grafit-700">
-        Od izdelave nove fasade do obnove starejšega objekta &ndash; vse iz ene roke,
-        po vsej Sloveniji.
-      </p>
-
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          storitve.map((s) => (
-            <a
-              href={`/${s.slug}/`}
-              class="group flex flex-col border border-grafit-100 bg-white p-6 transition hover:border-zlato-500"
-            >
-              <div class="mb-4 h-1 w-10 bg-zlato-500 transition-all group-hover:w-16" />
-              <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
-                {s.kratko}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-grafit-700">{s.kratekOpis}</p>
-              <span class="mt-4 font-display text-sm font-bold tracking-[0.12em] text-zlato-600 uppercase">
-                Več o storitvi
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Potek dela -->
-    <section id="potek" class="bg-grafit-50 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4">
-        <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">Kako poteka sodelovanje</h2>
-        <p class="mt-3 max-w-2xl text-grafit-700">
-          Štirje koraki od prvega klica do končane fasade.
+    <div
+      class="relative mx-auto flex min-h-[72vh] max-w-6xl items-end px-4 py-16 sm:items-center sm:py-24 lg:py-32"
+    >
+      <div class="max-w-2xl">
+        <p
+          class="mb-5 inline-flex items-center gap-2 border-l-4 border-zlato-500 bg-white/5 px-4 py-2 font-display text-sm font-semibold tracking-[0.18em] text-zlato-400 uppercase"
+        >
+          Več kot 10 let izkušenj na terenu
         </p>
 
-        <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <h1
+          class="font-display text-5xl leading-[0.95] font-bold tracking-tight text-white uppercase sm:text-7xl"
+        >
+          Fasade in toplotna izolacija
+          <span class="block text-zlato-500">po vsej Sloveniji</span>
+        </h1>
+
+        <p class="mt-5 text-lg text-grafit-100">
+          Uigrana ekipa preverjenih mojstrov vašemu domu prinaša vrhunsko toplotno
+          izolacijo, dolgotrajno zaščito in brezhiben videz.
+        </p>
+
+        <p class="mt-3 text-base text-zlato-400 italic">{podjetje.slogan}</p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#kontakt"
+            class="inline-flex items-center justify-center bg-zlato-500 px-6 py-4 font-display text-base font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
+          >
+            Brezplačen ogled objekta
+          </a>
+          <a
+            href={telefonHref}
+            class="hidden items-center justify-center border border-white/25 px-6 py-4 font-display text-base font-bold tracking-[0.12em] text-white uppercase transition hover:border-zlato-500 hover:bg-white/5 hover:text-zlato-400 sm:inline-flex"
+          >
+            Pokličite {telefonPrikaz}
+          </a>
+        </div>
+
+        <p class="mt-5 text-sm text-grafit-100/80">
+          Ogled in ponudba sta brezplačna in brez obveznosti &middot; {
+            podjetje.delovniCas
+          }
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zaupanje -->
+  <section class="border-b border-grafit-100 bg-grafit-50">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 py-8 text-center sm:grid-cols-4">
+      <div class="px-2">
+        <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">10+</p>
+        <p class="mt-1 text-sm text-grafit-700">let izkušenj</p>
+      </div>
+      <div class="px-2">
+        <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">
+          Slovenija
+        </p>
+        <p class="mt-1 text-sm text-grafit-700">celotno območje</p>
+      </div>
+      <div class="px-2">
+        <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">
+          Dogovorjeni
+        </p>
+        <p class="mt-1 text-sm text-grafit-700">roki</p>
+      </div>
+      <div class="px-2">
+        <p class="font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase">Čisto</p>
+        <p class="mt-1 text-sm text-grafit-700">gradbišče</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Storitve -->
+  <section id="storitve" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+    <h2
+      class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl"
+    >
+      Naše storitve
+    </h2>
+    <p class="mt-3 max-w-2xl text-grafit-700">
+      Od izdelave nove fasade do obnove starejšega objekta &ndash; vse iz ene roke,
+      po vsej Sloveniji.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        storitve.map((s) => (
+          <a
+            href={`/${s.slug}/`}
+            class="group flex flex-col border border-grafit-100 bg-white p-6 transition hover:border-zlato-500"
+          >
+            <span class="text-zlato-600 transition group-hover:text-zlato-500">
+              <Ikona ime={s.slug} />
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
+              {s.kratko}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-grafit-700">{s.kratekOpis}</p>
+            <span class="mt-4 font-display text-sm font-bold tracking-[0.12em] text-zlato-600 uppercase">
+              Več o storitvi
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Videz: Farben und Strukturen zur Auswahl -->
+  <Videz />
+
+  <!-- Sloji: Querschnitt durch den Aufbau -->
+  <Sloji />
+
+  <!-- Projekti -->
+  <section class="bg-grafit-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2
+        class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl"
+      >
+        Naši projekti
+      </h2>
+      <p class="mt-3 max-w-2xl text-grafit-700">Pogled na objekte, ki smo jih izvedli.</p>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <figure class="border border-grafit-100 bg-white lg:col-span-2">
+          <Image
+            src={objekt01}
+            alt="Novo izdelana fasada na enodružinski hiši - pogled na celoten objekt"
+            widths={[640, 1000, 1400]}
+            sizes="(min-width: 1024px) 760px, 92vw"
+            class="aspect-[16/10] w-full object-cover"
+          />
+          <figcaption class="p-5">
+            <h3 class="font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
+              Enodružinska hiša
+            </h3>
+            <p class="mt-1 text-sm text-grafit-700">
+              Izdelava fasade s toplotno izolacijo in zaključnim slojem po izbiri
+              naročnika.
+            </p>
+          </figcaption>
+        </figure>
+
+        <div class="tekstura flex flex-col justify-between border border-grafit-100 bg-grafit-800 p-7">
+          <div>
+            <div class="mb-5 h-1 w-10 bg-zlato-500" aria-hidden="true"></div>
+            <h3 class="font-display text-2xl font-bold tracking-wide text-white uppercase">
+              Naj bo naslednja fasada vaša
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-grafit-100/85">
+              Pokažite nam svojo hišo. Objekt si brezplačno ogledamo, opravimo izmere
+              in vam pripravimo ponudbo brez obveznosti.
+            </p>
+          </div>
+          <div class="mt-7 flex flex-col gap-3">
+            <a
+              href="#kontakt"
+              class="inline-flex items-center justify-center bg-zlato-500 px-5 py-3.5 font-display text-sm font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
+            >
+              Pošljite povpraševanje
+            </a>
+            <a
+              href="/reference/"
+              class="inline-flex items-center justify-center border border-white/25 px-5 py-3.5 font-display text-sm font-bold tracking-[0.12em] text-white uppercase transition hover:border-zlato-500 hover:text-zlato-400"
+            >
+              Vse reference
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Potek dela -->
+  <section id="potek" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+    <h2
+      class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl"
+    >
+      Kako poteka sodelovanje
+    </h2>
+    <p class="mt-3 max-w-2xl text-grafit-700">
+      Štirje koraki od prvega klica do končane fasade. Nič od tega vas ne zavezuje,
+      dokler se sami ne odločite.
+    </p>
+
+    <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        koraki.map((k, i) => (
+          <li class="relative border border-grafit-100 bg-grafit-50 p-6">
+            <span class="font-display text-4xl font-bold text-zlato-500">{i + 1}</span>
+            <h3 class="mt-2 font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
+              {k.naslov}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-grafit-700">{k.opis}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-10 grid gap-8 border border-grafit-100 bg-white p-7 sm:p-9 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h3 class="font-display text-2xl font-bold tracking-wide text-grafit-800 uppercase">
+          Kaj piše v naši ponudbi
+        </h3>
+        <ul class="mt-5 space-y-3">
           {
-            koraki.map((k, i) => (
-              <li class="relative border border-grafit-100 bg-white p-6">
-                <span class="text-4xl font-bold text-zlato-500">{i + 1}</span>
-                <h3 class="mt-2 text-lg font-semibold text-grafit-800">{k.naslov}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-grafit-700">{k.opis}</p>
+            ponudbaVsebuje.map((t) => (
+              <li class="flex gap-3 text-grafit-700">
+                <span class="mt-2.5 h-1 w-4 shrink-0 bg-zlato-500" aria-hidden="true" />
+                <span>{t}</span>
               </li>
             ))
           }
-        </ol>
-
-        <div class="mt-10">
-          <a
-            href="#kontakt"
-            class="inline-flex items-center justify-center bg-zlato-500 px-6 py-3.5 font-display font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
-          >
-            Pošljite povpraševanje
-          </a>
-        </div>
+        </ul>
       </div>
-    </section>
-
-    <!-- O nas -->
-    <section id="o-nas" class="tekstura bg-grafit-800 py-16 sm:py-20">
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2 lg:items-center">
-        <div>
-          <h2 class="crta font-display text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">Zakaj ime 3A?</h2>
-          <p class="mt-5 text-lg text-grafit-100">
-            Tri črke A v imenu našega podjetja predstavljajo začetnice naših treh sinov.
-            Za nas to ni le ime, ampak osebna zaveza.
-          </p>
-          <p class="mt-4 text-grafit-100/80">
-            Tako kot svoje družine se z vso predanostjo, poštenostjo in trdnimi temelji
-            lotimo tudi zaščite vašega doma.
-          </p>
-          <p class="mt-4 text-grafit-100/80">
-            Čeprav je ime 3A fasaderstvo na trgu novo, naše znanje in izkušnje segajo
-            več kot 10 let v preteklost. Dolgoletno delo, nešteti uspešno zaključeni
-            projekti in številne pohvale zadovoljnih strank so nas pripeljali do
-            odločitve, da stopimo na samostojno pot.
-          </p>
-        </div>
-
-        <div class="border border-white/10 bg-grafit-900 p-8">
-          <div
-            class="flex aspect-[4/3] items-center justify-center border-2 border-dashed border-white/15 text-center text-sm text-grafit-100/50"
-          >
-            Mesto za fotografijo ekipe
-          </div>
-          <p class="mt-6 text-center text-sm text-grafit-100/70">
-            10 let izkušenj na terenu, zdaj združenih v družinsko obrt.
-          </p>
-        </div>
+      <div class="lg:text-right">
+        <p class="text-grafit-700">
+          Ceno torej veste, preden se za kar koli odločite. Okvirne razlike med
+          sistemi smo opisali v{' '}
+          <a href="/cenik/" class="font-semibold text-zlato-600 underline">ceniku</a>.
+        </p>
+        <a
+          href="#kontakt"
+          class="mt-5 inline-flex items-center justify-center bg-zlato-500 px-6 py-3.5 font-display font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
+        >
+          Pošljite povpraševanje
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Zakaj mi -->
-    <section id="zakaj-mi" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">
+  <!-- Zakaj mi -->
+  <section id="zakaj-mi" class="bg-grafit-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2
+        class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl"
+      >
         Zakaj izbrati 3A fasaderstvo?
       </h2>
 
@@ -310,125 +394,145 @@ const shema = {
                 {i + 1}
               </span>
               <div>
-                <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">{r.naslov}</h3>
+                <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
+                  {r.naslov}
+                </h3>
                 <p class="mt-1.5 text-sm leading-relaxed text-grafit-700">{r.opis}</p>
               </div>
             </div>
           ))
         }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Projekti (TODO: prave fotografije) -->
-    <section class="bg-grafit-50 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4">
-        <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">Naši projekti</h2>
-        <p class="mt-3 max-w-2xl text-grafit-700">
-          Pogled na nekaj objektov, ki smo jih izvedli.
+  <!-- O nas -->
+  <section id="o-nas" class="tekstura bg-grafit-800 py-16 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2
+          class="crta font-display text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl"
+        >
+          Zakaj ime 3A?
+        </h2>
+        <p class="mt-5 text-lg text-grafit-100">
+          Tri črke A v imenu našega podjetja predstavljajo začetnice naših treh sinov.
+          Za nas to ni le ime, ampak osebna zaveza.
+        </p>
+        <p class="mt-4 text-grafit-100/80">
+          Tako kot svoje družine se z vso predanostjo, poštenostjo in trdnimi temelji
+          lotimo tudi zaščite vašega doma.
+        </p>
+        <p class="mt-4 text-grafit-100/80">
+          Čeprav je ime 3A fasaderstvo na trgu novo, naše znanje in izkušnje segajo
+          več kot 10 let v preteklost. Dolgoletno delo, nešteti uspešno zaključeni
+          projekti in številne pohvale zadovoljnih strank so nas pripeljali do
+          odločitve, da stopimo na samostojno pot.
+        </p>
+        <a
+          href="/o-nas/"
+          class="mt-7 inline-flex items-center justify-center border border-white/25 px-6 py-3.5 font-display text-sm font-bold tracking-[0.12em] text-white uppercase transition hover:border-zlato-500 hover:text-zlato-400"
+        >
+          Več o nas
+        </a>
+      </div>
+
+      <!-- TODO Fahrudin: Foto der Mannschaft; bis dahin sein eigenes Zitat -->
+      <figure class="border-l-4 border-zlato-500 bg-grafit-900 p-8 sm:p-10">
+        <blockquote
+          class="font-display text-2xl leading-tight font-bold tracking-tight text-white uppercase sm:text-3xl"
+        >
+          &bdquo;Za nas to ni le ime, ampak osebna zaveza.&ldquo;
+        </blockquote>
+        <figcaption class="mt-6 text-sm text-grafit-100/70">
+          Fahrudin Coralic, {podjetje.ime}
+          <span class="mt-2 block text-zlato-400 italic">{podjetje.slogan}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Pogosta vprasanja -->
+  <section id="nasveti" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+    <h2
+      class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl"
+    >
+      Pogosta vprašanja
+    </h2>
+
+    <p class="mt-3 text-grafit-700">
+      Več odgovorov najdete na strani{' '}
+      <a href="/pogosta-vprasanja/" class="font-semibold text-zlato-600 underline">
+        pogosta vprašanja
+      </a>.
+    </p>
+
+    <div class="mt-10 max-w-3xl divide-y divide-grafit-100 border-y border-grafit-100">
+      {
+        vprasanja.map((q) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-grafit-800">
+              {q.v}
+              <span class="shrink-0 text-2xl leading-none text-zlato-500 transition-transform group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-grafit-700">{q.o}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" class="bg-grafit-50 py-16 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2">
+      <div>
+        <h2
+          class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl"
+        >
+          Brezplačen ogled in ponudba
+        </h2>
+        <p class="mt-4 text-grafit-700">
+          Pokličite nas ali nam pišite. Objekt si brezplačno ogledamo, opravimo izmere
+          in vam pripravimo ponudbo brez obveznosti.
         </p>
 
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <figure class="border border-grafit-100 bg-white">
-            <Image
-              src={objekt01}
-              alt="Novo izdelana fasada na enodružinski hiši - pogled na objekt"
-              widths={[480, 800]}
-              sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 92vw"
-              class="aspect-[4/3] w-full object-cover"
-            />
-          </figure>
-
-          {
-            [1, 2].map(() => (
-              <div class="flex aspect-[4/3] items-center justify-center border-2 border-dashed border-grafit-100 bg-white text-center text-sm text-grafit-700/60">
-                Mesto za fotografijo projekta
-              </div>
-            ))
-          }
-        </div>
+        <dl class="mt-8 space-y-5">
+          <div>
+            <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">Telefon</dt>
+            <dd class="mt-1">
+              <a href={telefonHref} class="text-xl font-bold text-grafit-800 hover:text-zlato-600">
+                {telefon}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">E-pošta</dt>
+            <dd class="mt-1">
+              <a href={`mailto:${email}`} class="text-lg text-grafit-800 hover:text-zlato-600">
+                {email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">
+              Delovni čas
+            </dt>
+            <dd class="mt-1 text-grafit-800">{podjetje.delovniCas}</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">
+              Območje delovanja
+            </dt>
+            <dd class="mt-1 text-grafit-800">
+              Po vsej Sloveniji &middot; sedež v Škofji Loki
+            </dd>
+          </div>
+        </dl>
       </div>
-    </section>
 
-    <!-- Pogosta vprasanja -->
-    <section id="nasveti" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">Pogosta vprašanja</h2>
-
-      <p class="mt-3 text-grafit-700">
-        Več odgovorov najdete na strani
-        <a href="/pogosta-vprasanja/" class="font-semibold text-zlato-600 underline">
-          pogosta vprašanja
-        </a>.
-      </p>
-
-      <div class="mt-10 max-w-3xl divide-y divide-grafit-100 border-y border-grafit-100">
-        {
-          vprasanja.map((q) => (
-            <details class="group py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-grafit-800">
-                {q.v}
-                <span class="shrink-0 text-2xl leading-none text-zlato-500 transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p class="mt-3 text-grafit-700">{q.o}</p>
-            </details>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Kontakt -->
-    <section id="kontakt" class="bg-grafit-50 py-16 sm:py-20">
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2">
-        <div>
-          <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">
-            Brezplačen ogled in ponudba
-          </h2>
-          <p class="mt-4 text-grafit-700">
-            Pokličite nas ali nam pišite. Objekt si brezplačno ogledamo in vam
-            pripravimo ponudbo.
-          </p>
-
-          <dl class="mt-8 space-y-5">
-            <div>
-              <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">
-                Telefon
-              </dt>
-              <dd class="mt-1">
-                <a href={telefonHref} class="text-xl font-bold text-grafit-800 hover:text-zlato-600">
-                  {telefon}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">
-                E-pošta
-              </dt>
-              <dd class="mt-1">
-                <a href={`mailto:${email}`} class="text-lg text-grafit-800 hover:text-zlato-600">
-                  {email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">
-                Delovni čas
-              </dt>
-              <dd class="mt-1 text-grafit-800">ponedeljek&ndash;petek, 7.00&ndash;17.00</dd>
-            </div>
-            <div>
-              <dt class="text-sm font-semibold tracking-wide text-grafit-700 uppercase">
-                Območje delovanja
-              </dt>
-              <dd class="mt-1 text-grafit-800">
-                Po vsej Sloveniji &middot; sedež v Škofji Loki
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <Obrazec />
-      </div>
-    </section>
-
+      <Obrazec />
+    </div>
+  </section>
 </Layout>
