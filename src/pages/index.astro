@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import logo from '../assets/logo-3a.png';
+import objekt01 from '../assets/objekt-01.jpg';
 
 const telefon = '+386 70 207 771';
 const telefonPrikaz = '070 207 771';
@@ -163,15 +164,27 @@ const shema = {
 
   <main>
     <!-- Uvod -->
-    <section class="tekstura relative overflow-hidden bg-grafit-800">
+    <section class="relative overflow-hidden bg-grafit-900">
+      <Image
+        src={objekt01}
+        alt="Enodružinska hiša z novo fasado, ki jo je izvedlo 3A fasaderstvo"
+        widths={[768, 1200, 1600]}
+        sizes="100vw"
+        class="absolute inset-0 h-full w-full object-cover object-[65%_center]"
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <div class="absolute inset-0 bg-grafit-900/25" aria-hidden="true"></div>
       <div
-        class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(201,162,74,0.18),transparent_60%)]"
+        class="absolute inset-0 bg-gradient-to-r from-grafit-900 via-grafit-900/70 to-transparent"
         aria-hidden="true"
       >
       </div>
+      <div class="tekstura absolute inset-0" aria-hidden="true"></div>
 
-      <div class="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div>
+      <div class="relative mx-auto max-w-6xl px-4 py-20 sm:py-28 lg:py-36">
+        <div class="max-w-2xl">
           <p class="mb-5 inline-flex items-center gap-2 border-l-4 border-zlato-500 bg-white/5 px-4 py-2 font-display text-sm font-semibold tracking-[0.18em] text-zlato-400 uppercase">
             Več kot 10 let izkušenj na terenu
           </p>
@@ -207,17 +220,6 @@ const shema = {
             Delujemo po vsej Sloveniji &middot; brezplačen ogled objekta in priprava
             ponudbe &middot; ponedeljek&ndash;petek, 7.00&ndash;17.00
           </p>
-        </div>
-
-        <div class="hidden lg:block">
-          <Image
-            src={logo}
-            alt="Logotip 3A FASADERSTVO - kakovost v vsakem sloju"
-            widths={[560, 1020]}
-            sizes="520px"
-            class="w-full border-4 border-zlato-500/50"
-            loading="eager"
-          />
         </div>
       </div>
     </section>
@@ -366,8 +368,18 @@ const shema = {
         </p>
 
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="border border-grafit-100 bg-white">
+            <Image
+              src={objekt01}
+              alt="Novo izdelana fasada na enodružinski hiši - pogled na objekt"
+              widths={[480, 800]}
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 92vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </figure>
+
           {
-            [1, 2, 3].map(() => (
+            [1, 2].map(() => (
               <div class="flex aspect-[4/3] items-center justify-center border-2 border-dashed border-grafit-100 bg-white text-center text-sm text-grafit-700/60">
                 Mesto za fotografijo projekta
               </div>

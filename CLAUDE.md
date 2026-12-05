@@ -46,6 +46,10 @@ ganz Slowenien.
 - Die Texte des Inhabers als Grundlage nehmen, sprachlich glätten,
   Aussagen aber nicht verändern.
 - Fotos für das Web optimieren (Astro Image), sinnvolle Alt-Texte.
+- Projektfotos: inhalt/fotos/. objekt-01 liegt nur als 548x319-Kopie vor
+  (stark komprimiert, vermutlich über WhatsApp geschickt); die Webfassung
+  ist hochgerechnet und bei 100 % weich. TODO: Originale direkt vom Handy
+  bzw. aus der Drohne nachliefern, mindestens 2000 px breit.
 
 ## SEO
 - Eine eigene Seite pro Leistung (siehe Liste in podatki-podjetja.md).
