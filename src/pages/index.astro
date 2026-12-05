@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import logo from '../assets/logo-3a.png';
 import objekt01 from '../assets/objekt-01.jpg';
+import { storitve } from '../data/storitve';
+import Obrazec from '../components/Obrazec.astro';
 
 const telefon = '+386 70 207 771';
 const telefonPrikaz = '070 207 771';
@@ -50,32 +52,6 @@ const vprasanja = [
   },
 ];
 
-const storitve = [
-  {
-    naslov: 'Izdelava novih fasad',
-    opis: 'Celovita izvedba fasade na novogradnji, od priprave podlage do zaključnega sloja.',
-  },
-  {
-    naslov: 'Toplotna in zvočna izolacija',
-    opis: 'Nižji stroški ogrevanja, prijetnejše bivanje in manj hrupa iz okolice.',
-  },
-  {
-    naslov: 'Obnova in sanacija starih fasad',
-    opis: 'Odprava razpok in vlage ter nov, trajen videz starejših objektov.',
-  },
-  {
-    naslov: 'Napušči in dekorativni elementi',
-    opis: 'Napušči, obrobe in okrasni elementi, ki dajo fasadi dokončan videz.',
-  },
-  {
-    naslov: 'Barvanje fasad',
-    opis: 'Osvežitev barve in dodatna zaščita fasade pred vremenskimi vplivi.',
-  },
-  {
-    naslov: 'Strokovno svetovanje in izmere',
-    opis: 'Svetovanje pri izbiri sistema in debeline izolacije ter natančne izmere na objektu.',
-  },
-];
 
 const razlogi = [
   {
@@ -95,6 +71,16 @@ const razlogi = [
     opis: 'Spoštujemo vašo lastnino. Okolico hiše pred delom skrbno zaščitimo, po končanem delu pa za seboj pospravimo.',
   },
 ];
+
+const shemaVprasanj = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: vprasanja.map((q) => ({
+    '@type': 'Question',
+    name: q.v,
+    acceptedAnswer: { '@type': 'Answer', text: q.o },
+  })),
+};
 
 const naslovStrani = 'Fasaderstvo po vsej Sloveniji | 3A FASADERSTVO d. o. o.';
 const opisStrani =
@@ -127,42 +113,8 @@ const shema = {
 };
 ---
 
-<Layout naslov={naslovStrani} opis={opisStrani}>
-  <script type="application/ld+json" set:html={JSON.stringify(shema)} />
+<Layout naslov={naslovStrani} opis={opisStrani} shema={[shema, shemaVprasanj]}>
 
-  <!-- Glava -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-grafit-800/95 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-      <a href="#" class="flex items-center gap-3">
-        <Image
-          src={logo}
-          alt="3A FASADERSTVO - kakovost v vsakem sloju"
-          widths={[240, 480]}
-          sizes="170px"
-          class="h-11 w-auto sm:h-14"
-          loading="eager"
-        />
-        <span class="sr-only">3A FASADERSTVO</span>
-      </a>
-
-      <nav class="hidden items-center gap-7 text-sm font-medium text-grafit-100 md:flex">
-        <a href="#storitve" class="font-display text-base font-semibold tracking-[0.1em] uppercase transition hover:text-zlato-400">Storitve</a>
-        <a href="#potek" class="font-display text-base font-semibold tracking-[0.1em] uppercase transition hover:text-zlato-400">Potek dela</a>
-        <a href="#o-nas" class="font-display text-base font-semibold tracking-[0.1em] uppercase transition hover:text-zlato-400">O nas</a>
-        <a href="#zakaj-mi" class="font-display text-base font-semibold tracking-[0.1em] uppercase transition hover:text-zlato-400">Zakaj mi</a>
-        <a href="#kontakt" class="font-display text-base font-semibold tracking-[0.1em] uppercase transition hover:text-zlato-400">Kontakt</a>
-      </nav>
-
-      <a
-        href={telefonHref}
-        class="hidden bg-zlato-500 px-4 py-2 text-sm font-display font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400 sm:inline-block"
-      >
-        {telefonPrikaz}
-      </a>
-    </div>
-  </header>
-
-  <main>
     <!-- Uvod -->
     <section class="relative overflow-hidden bg-grafit-900">
       <Image
@@ -261,11 +213,19 @@ const shema = {
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {
           storitve.map((s) => (
-            <article class="group border border-grafit-100 bg-white p-6 transition hover:border-zlato-500 hover:border-zlato-500">
+            <a
+              href={`/${s.slug}/`}
+              class="group flex flex-col border border-grafit-100 bg-white p-6 transition hover:border-zlato-500"
+            >
               <div class="mb-4 h-1 w-10 bg-zlato-500 transition-all group-hover:w-16" />
-              <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">{s.naslov}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-grafit-700">{s.opis}</p>
-            </article>
+              <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
+                {s.kratko}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-grafit-700">{s.kratekOpis}</p>
+              <span class="mt-4 font-display text-sm font-bold tracking-[0.12em] text-zlato-600 uppercase">
+                Več o storitvi
+              </span>
+            </a>
           ))
         }
       </div>
@@ -460,127 +420,8 @@ const shema = {
           </dl>
         </div>
 
-        <form
-          name="povprasevanje"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          class="border border-grafit-100 bg-white p-6 sm:p-8"
-        >
-          <input type="hidden" name="form-name" value="povprasevanje" />
-          <p class="hidden">
-            <label>Ne izpolnjujte tega polja: <input name="bot-field" /></label>
-          </p>
-
-          <div class="space-y-4">
-            <div>
-              <label for="ime" class="block text-sm font-medium text-grafit-800">
-                Ime in priimek
-              </label>
-              <input
-                type="text"
-                id="ime"
-                name="ime"
-                required
-                class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
-              />
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label for="telefon" class="block text-sm font-medium text-grafit-800">
-                  Telefon
-                </label>
-                <input
-                  type="tel"
-                  id="telefon"
-                  name="telefon"
-                  required
-                  class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
-                />
-              </div>
-              <div>
-                <label for="eposta" class="block text-sm font-medium text-grafit-800">
-                  E-pošta
-                </label>
-                <input
-                  type="email"
-                  id="eposta"
-                  name="eposta"
-                  class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="kraj" class="block text-sm font-medium text-grafit-800">
-                Kraj objekta
-              </label>
-              <input
-                type="text"
-                id="kraj"
-                name="kraj"
-                class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
-              />
-            </div>
-
-            <div>
-              <label for="sporocilo" class="block text-sm font-medium text-grafit-800">
-                Sporočilo
-              </label>
-              <textarea
-                id="sporocilo"
-                name="sporocilo"
-                rows="4"
-                class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
-              ></textarea>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            class="mt-6 w-full bg-zlato-500 px-6 py-3.5 font-display font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
-          >
-            Pošljite povpraševanje
-          </button>
-        </form>
+        <Obrazec />
       </div>
     </section>
-  </main>
 
-  <!-- Noga -->
-  <footer class="tekstura bg-grafit-900 py-12 text-grafit-100/70">
-    <div class="mx-auto max-w-6xl px-4">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p class="font-semibold text-white">3A FASADERSTVO d. o. o.</p>
-          <p class="mt-1 text-sm text-zlato-500">Kakovost v vsakem sloju.</p>
-        </div>
-        <div class="text-sm">
-          <p>
-            <a href={telefonHref} class="hover:text-zlato-400">{telefon}</a>
-          </p>
-          <p class="mt-1">
-            <a href={`mailto:${email}`} class="hover:text-zlato-400">{email}</a>
-          </p>
-          <p class="mt-1">ponedeljek&ndash;petek, 7.00&ndash;17.00</p>
-        </div>
-      </div>
-
-      <p class="mt-8 border-t border-white/10 pt-6 text-xs">
-        &copy; {new Date().getFullYear()} 3A FASADERSTVO d. o. o.
-      </p>
-    </div>
-  </footer>
-
-  <!-- Trajna gumba za klic na mobilnih napravah -->
-  <div class="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-grafit-800 p-3 sm:hidden">
-    <a
-      href={telefonHref}
-      class="flex w-full items-center justify-center gap-2 bg-zlato-500 px-5 py-4 font-display text-lg font-bold tracking-[0.12em] text-grafit-900 uppercase"
-    >
-      Pokličite {telefonPrikaz}
-    </a>
-  </div>
-  <div class="h-20 sm:hidden" aria-hidden="true"></div>
 </Layout>

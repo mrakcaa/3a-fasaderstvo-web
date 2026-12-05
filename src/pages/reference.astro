@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Drobtinice from '../components/Drobtinice.astro';
+import Cta from '../components/Cta.astro';
+import objekt01 from '../assets/objekt-01.jpg';
+import { podjetje } from '../data/podjetje';
+
+const naslovStrani = 'Reference | 3A FASADERSTVO d. o. o.';
+const opisStrani =
+  'Pogled na objekte, ki smo jih izvedli. Fasade, toplotna izolacija in sanacije po vsej Sloveniji.';
+
+// TODO: weitere Projektfotos vom Inhaber; je Projekt moeglichst Ort und Art der Arbeit
+const projekti = [
+  {
+    slika: objekt01,
+    naslov: 'Enodružinska hiša',
+    opis: 'Izvedena fasada na enodružinski hiši.',
+    alt: 'Enodružinska hiša z novo izdelano fasado',
+  },
+];
+
+const shema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Reference',
+    url: `${podjetje.spletnaStran}/reference/`,
+  },
+];
+---
+
+<Layout naslov={naslovStrani} opis={opisStrani} shema={shema}>
+  <section class="tekstura bg-grafit-800 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <Drobtinice poti={[{ naslov: 'Domov', pot: '/' }, { naslov: 'Reference' }]} />
+      <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-white uppercase sm:text-6xl">
+        Reference
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-grafit-100">
+        Pogled na objekte, ki smo jih izvedli {podjetje.obmocje}.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projekti.map((p) => (
+          <figure class="border border-grafit-100 bg-white">
+            <Image
+              src={p.slika}
+              alt={p.alt}
+              widths={[480, 800]}
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 92vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption class="p-5">
+              <h2 class="font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
+                {p.naslov}
+              </h2>
+              <p class="mt-1 text-sm text-grafit-700">{p.opis}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+
+      {
+        [1, 2].map(() => (
+          <div class="flex aspect-[4/3] items-center justify-center border-2 border-dashed border-grafit-100 bg-white text-center text-sm text-grafit-700/60">
+            Mesto za fotografijo projekta
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <Cta />
+</Layout>

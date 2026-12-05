@@ -1,0 +1,13 @@
+---
+import { podjetje } from '../data/podjetje';
+---
+
+<div class="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-grafit-800 p-3 sm:hidden">
+  <a
+    href={podjetje.telefonHref}
+    class="flex w-full items-center justify-center gap-2 bg-zlato-500 px-5 py-4 font-display text-lg font-bold tracking-[0.12em] text-grafit-900 uppercase"
+  >
+    Pokličite {podjetje.telefonPrikaz}
+  </a>
+</div>
+<div class="h-20 sm:hidden" aria-hidden="true"></div>

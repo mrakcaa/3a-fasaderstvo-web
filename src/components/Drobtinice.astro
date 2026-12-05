@@ -1,0 +1,25 @@
+---
+interface Props {
+  poti: { naslov: string; pot?: string }[];
+}
+const { poti } = Astro.props;
+---
+
+<nav aria-label="Drobtinice" class="text-sm text-grafit-100/70">
+  <ol class="flex flex-wrap items-center gap-2">
+    {
+      poti.map((p, i) => (
+        <li class="flex items-center gap-2">
+          {p.pot ? (
+            <a href={p.pot} class="transition hover:text-zlato-400">
+              {p.naslov}
+            </a>
+          ) : (
+            <span class="text-grafit-100">{p.naslov}</span>
+          )}
+          {i < poti.length - 1 && <span aria-hidden="true">/</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

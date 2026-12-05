@@ -1,0 +1,41 @@
+---
+import { podjetje } from '../data/podjetje';
+
+interface Props {
+  naslov?: string;
+  besedilo?: string;
+}
+const {
+  naslov = 'Brezplačen ogled objekta in ponudba',
+  besedilo = 'Pokličite nas ali nam pišite. Objekt si brezplačno ogledamo, opravimo izmere in vam pripravimo ponudbo brez obveznosti.',
+} = Astro.props;
+---
+
+<section class="tekstura bg-grafit-800 py-14 sm:py-16">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-xl">
+      <h2 class="crta font-display text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl">
+        {naslov}
+      </h2>
+      <p class="mt-4 text-grafit-100">{besedilo}</p>
+      <p class="mt-2 text-sm text-grafit-100/70">
+        Delujemo {podjetje.obmocje} &middot; {podjetje.delovniCas}
+      </p>
+    </div>
+
+    <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+      <a
+        href={podjetje.telefonHref}
+        class="inline-flex items-center justify-center bg-zlato-500 px-6 py-4 font-display text-lg font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
+      >
+        {podjetje.telefonPrikaz}
+      </a>
+      <a
+        href="/kontakt/"
+        class="inline-flex items-center justify-center border border-white/25 px-6 py-4 font-display text-lg font-bold tracking-[0.12em] text-white uppercase transition hover:border-zlato-500 hover:bg-white/5 hover:text-zlato-400"
+      >
+        Povpraševanje
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-3a.png';
+import { podjetje, meni } from '../data/podjetje';
+---
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-grafit-800/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="flex items-center gap-3" aria-label={podjetje.ime}>
+      <Image
+        src={logo}
+        alt="3A FASADERSTVO - kakovost v vsakem sloju"
+        widths={[240, 480]}
+        sizes="170px"
+        class="h-11 w-auto sm:h-14"
+        loading="eager"
+      />
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm text-grafit-100 md:flex">
+      {
+        meni.map((t) => (
+          <a
+            href={t.pot}
+            class="font-display text-base font-semibold tracking-[0.1em] uppercase transition hover:text-zlato-400"
+          >
+            {t.naslov}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href={podjetje.telefonHref}
+      class="hidden bg-zlato-500 px-4 py-2 font-display text-sm font-bold tracking-[0.1em] text-grafit-900 uppercase transition hover:bg-zlato-400 sm:inline-block"
+    >
+      {podjetje.telefonPrikaz}
+    </a>
+  </div>
+</header>

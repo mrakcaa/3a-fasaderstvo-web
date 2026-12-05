@@ -5,13 +5,18 @@ import '@fontsource/barlow/600.css';
 import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/700.css';
 import '../styles/global.css';
+import Glava from '../components/Glava.astro';
+import Noga from '../components/Noga.astro';
+import KlicniPas from '../components/KlicniPas.astro';
 
 interface Props {
   naslov: string;
   opis: string;
+  shema?: unknown[];
+  noindex?: boolean;
 }
 
-const { naslov, opis } = Astro.props;
+const { naslov, opis, shema = [], noindex = false } = Astro.props;
 const kanonicni = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -23,17 +28,27 @@ const kanonicni = new URL(Astro.url.pathname, Astro.site).href;
     <title>{naslov}</title>
     <meta name="description" content={opis} />
     <link rel="canonical" href={kanonicni} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="sl_SI" />
     <meta property="og:title" content={naslov} />
     <meta property="og:description" content={opis} />
     <meta property="og:url" content={kanonicni} />
+    <meta property="og:site_name" content="3A FASADERSTVO d. o. o." />
 
     <meta name="theme-color" content="#2b2e33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {shema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class="bg-white font-sans text-grafit-800">
-    <slot />
+    <Glava />
+    <main>
+      <slot />
+    </main>
+    <Noga />
+    <KlicniPas />
   </body>
 </html>

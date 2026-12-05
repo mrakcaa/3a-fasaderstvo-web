@@ -1,0 +1,79 @@
+---
+// Netlify Forms: Erkennung geschieht beim Deploy anhand von data-netlify
+---
+
+<form
+  name="povprasevanje"
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  action="/hvala/"
+  class="border border-grafit-100 bg-white p-6 sm:p-8"
+>
+  <input type="hidden" name="form-name" value="povprasevanje" />
+  <p class="hidden">
+    <label>Ne izpolnjujte tega polja: <input name="bot-field" /></label>
+  </p>
+
+  <div class="space-y-4">
+    <div>
+      <label for="ime" class="block text-sm font-medium text-grafit-800">Ime in priimek</label>
+      <input
+        type="text"
+        id="ime"
+        name="ime"
+        required
+        class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
+      />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="telefon" class="block text-sm font-medium text-grafit-800">Telefon</label>
+        <input
+          type="tel"
+          id="telefon"
+          name="telefon"
+          required
+          class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
+        />
+      </div>
+      <div>
+        <label for="eposta" class="block text-sm font-medium text-grafit-800">E-pošta</label>
+        <input
+          type="email"
+          id="eposta"
+          name="eposta"
+          class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="kraj" class="block text-sm font-medium text-grafit-800">Kraj objekta</label>
+      <input
+        type="text"
+        id="kraj"
+        name="kraj"
+        class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
+      />
+    </div>
+
+    <div>
+      <label for="sporocilo" class="block text-sm font-medium text-grafit-800">Sporočilo</label>
+      <textarea
+        id="sporocilo"
+        name="sporocilo"
+        rows="5"
+        class="mt-1.5 w-full border border-grafit-100 bg-white px-3 py-2.5 text-grafit-800 outline-none focus:border-zlato-500"
+      ></textarea>
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="mt-6 w-full bg-zlato-500 px-6 py-4 font-display text-lg font-bold tracking-[0.12em] text-grafit-900 uppercase transition hover:bg-zlato-400"
+  >
+    Pošljite povpraševanje
+  </button>
+</form>

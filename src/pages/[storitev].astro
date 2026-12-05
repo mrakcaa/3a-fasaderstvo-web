@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import Drobtinice from '../components/Drobtinice.astro';
+import { storitve } from '../data/storitve';
+import { podjetje } from '../data/podjetje';
+
+export function getStaticPaths() {
+  return storitve.map((s) => ({ params: { storitev: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props;
+const druge = storitve.filter((x) => x.slug !== s.slug);
+
+const shema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Domov',
+        item: `${podjetje.spletnaStran}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: s.h1,
+        item: `${podjetje.spletnaStran}/${s.slug}/`,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.h1,
+    description: s.metaOpis,
+    serviceType: s.kratko,
+    areaServed: { '@type': 'Country', name: 'Slovenija' },
+    provider: {
+      '@type': 'HomeAndConstructionBusiness',
+      name: podjetje.ime,
+      telephone: podjetje.telefon,
+      email: podjetje.epostaNaslov,
+      url: podjetje.spletnaStran,
+    },
+  },
+];
+---
+
+<Layout naslov={s.metaNaslov} opis={s.metaOpis} shema={shema}>
+  <!-- Naslov strani -->
+  <section class="tekstura bg-grafit-800 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <Drobtinice poti={[{ naslov: 'Domov', pot: '/' }, { naslov: s.kratko }]} />
+
+      <h1
+        class="mt-5 max-w-3xl font-display text-4xl leading-[1.0] font-bold tracking-tight text-white uppercase sm:text-6xl"
+      >
+        {s.h1}
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-grafit-100">{s.uvod}</p>
+
+      <p class="mt-6 inline-flex items-center border-l-4 border-zlato-500 bg-white/5 px-4 py-2 font-display text-sm font-semibold tracking-[0.15em] text-zlato-400 uppercase">
+        Delujemo {podjetje.obmocje}
+      </p>
+    </div>
+  </section>
+
+  <!-- Vsebina -->
+  <article class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+    <div class="max-w-3xl">
+      {
+        s.razdelki.map((r) => (
+          <section class="mb-12 last:mb-0">
+            <h2 class="crta font-display text-2xl font-bold tracking-tight text-grafit-800 uppercase sm:text-3xl">
+              {r.naslov}
+            </h2>
+
+            {r.odstavki?.map((o) => <p class="mt-4 leading-relaxed text-grafit-700">{o}</p>)}
+
+            {r.seznam && (
+              <ul class="mt-5 space-y-2.5">
+                {r.seznam.map((t) => (
+                  <li class="flex gap-3 text-grafit-700">
+                    <span class="mt-2 h-1.5 w-4 shrink-0 bg-zlato-500" aria-hidden="true" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+
+  <!-- Druge storitve -->
+  <section class="border-t border-grafit-100 bg-grafit-50 py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="crta font-display text-2xl font-bold tracking-tight text-grafit-800 uppercase sm:text-3xl">
+        Druge storitve
+      </h2>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          druge.map((d) => (
+            <a
+              href={`/${d.slug}/`}
+              class="group border border-grafit-100 bg-white p-6 transition hover:border-zlato-500"
+            >
+              <div class="mb-4 h-1 w-10 bg-zlato-500 transition-all group-hover:w-16" />
+              <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
+                {d.kratko}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-grafit-700">{d.kratekOpis}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Layout>

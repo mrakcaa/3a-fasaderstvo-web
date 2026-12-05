@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Drobtinice from '../components/Drobtinice.astro';
+import Cta from '../components/Cta.astro';
+import { podjetje } from '../data/podjetje';
+
+const naslovStrani = 'O nas | 3A FASADERSTVO d. o. o.';
+const opisStrani =
+  'Družinska obrt z več kot 10 leti izkušenj na terenu. Spoznajte 3A fasaderstvo – zakaj to ime in kako delamo. Fasade po vsej Sloveniji.';
+
+const razlogi = [
+  {
+    naslov: '10 let dokazanih izkušenj',
+    opis: 'Izognete se začetniškim napakam. Za seboj imamo desetletje prakse na najrazličnejših objektih.',
+  },
+  {
+    naslov: 'Držimo dano besedo',
+    opis: 'Spoštujemo dogovorjene roke začetka in zaključka del.',
+  },
+  {
+    naslov: 'Uigrana ekipa mojstrov',
+    opis: 'Ekipa preverjenih mojstrov, ki dela usklajeno in zna svoje delo.',
+  },
+  {
+    naslov: 'Čistoča na gradbišču',
+    opis: 'Spoštujemo vašo lastnino. Okolico hiše pred začetkom del skrbno zaščitimo, po zaključku pa gradbišče pospravimo za seboj.',
+  },
+];
+
+const shema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'O nas',
+    url: `${podjetje.spletnaStran}/o-nas/`,
+  },
+];
+---
+
+<Layout naslov={naslovStrani} opis={opisStrani} shema={shema}>
+  <section class="tekstura bg-grafit-800 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <Drobtinice poti={[{ naslov: 'Domov', pot: '/' }, { naslov: 'O nas' }]} />
+      <h1 class="mt-5 max-w-3xl font-display text-4xl leading-[1.0] font-bold tracking-tight text-white uppercase sm:text-6xl">
+        10 let izkušenj, zdaj združenih v družinsko obrt
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-grafit-100">
+        Uigrana ekipa preverjenih mojstrov prinaša vašemu domu vrhunsko toplotno izolacijo,
+        dolgotrajno zaščito in brezhiben videz.
+      </p>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+    <div class="max-w-3xl">
+      <section class="mb-12">
+        <h2 class="crta font-display text-2xl font-bold tracking-tight text-grafit-800 uppercase sm:text-3xl">
+          Novo ime, staro znanje
+        </h2>
+        <p class="mt-4 leading-relaxed text-grafit-700">
+          Čeprav je ime 3A fasaderstvo na trgu novo, naše znanje in izkušnje segajo več kot 10 let
+          v preteklost.
+        </p>
+        <p class="mt-4 leading-relaxed text-grafit-700">
+          Dolgoletno delo, nešteti uspešno zaključeni projekti in številne pohvale zadovoljnih
+          strank so nas pripeljali do odločitve, da stopimo na samostojno pot.
+        </p>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="crta font-display text-2xl font-bold tracking-tight text-grafit-800 uppercase sm:text-3xl">
+          Zakaj ime 3A?
+        </h2>
+        <p class="mt-4 leading-relaxed text-grafit-700">
+          Tri črke A v imenu našega podjetja predstavljajo začetnice naših treh sinov. Za nas to ni
+          le ime, ampak osebna zaveza.
+        </p>
+        <p class="mt-4 leading-relaxed text-grafit-700">
+          Tako kot svoje družine se z vso predanostjo, poštenostjo in trdnimi temelji lotimo tudi
+          zaščite vašega doma.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="crta font-display text-2xl font-bold tracking-tight text-grafit-800 uppercase sm:text-3xl">
+          Zakaj izbrati 3A fasaderstvo
+        </h2>
+        <div class="mt-8 grid gap-8 sm:grid-cols-2">
+          {
+            razlogi.map((r, i) => (
+              <div class="flex gap-5">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center bg-zlato-500 font-display text-2xl font-bold text-grafit-900">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
+                    {r.naslov}
+                  </h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-grafit-700">{r.opis}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <Cta />
+</Layout>
