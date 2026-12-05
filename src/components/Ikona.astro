@@ -1,0 +1,85 @@
+---
+/*
+  Strichzeichnungen in Goldton fuer die Leistungen.
+  Bewusst reduziert und handwerklich - kein verspieltes App-Icon-Set.
+*/
+interface Props {
+  ime: string;
+  razred?: string;
+}
+const { ime, razred = 'h-9 w-9' } = Astro.props;
+---
+
+<svg
+  class={razred}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="square"
+  stroke-linejoin="miter"
+  aria-hidden="true"
+>
+  {
+    ime === 'izdelava-fasad' && (
+      <>
+        <path d="M6 20 24 7l18 13" />
+        <path d="M10 20v21h28V20" />
+        <path d="M17 41V27h8v14" />
+        <path d="M30 27h5v6h-5z" />
+      </>
+    )
+  }
+  {
+    ime === 'toplotna-izolacija-fasade' && (
+      <>
+        <path d="M24 5c9 5 14 9 14 17 0 11-7 17-14 21-7-4-14-10-14-21C10 14 15 10 24 5Z" />
+        <path d="M18 22h12" />
+        <path d="M18 29h12" />
+        <path d="M24 15v21" />
+      </>
+    )
+  }
+  {
+    ime === 'sanacija-fasade' && (
+      <>
+        <path d="M7 7h34v34H7z" />
+        <path d="M22 7l-5 11 7 5-6 10 5 8" />
+        <path d="M33 16h8" />
+        <path d="M30 30h11" />
+      </>
+    )
+  }
+  {
+    ime === 'barvanje-fasade' && (
+      <>
+        <path d="M9 8h22v10H9z" />
+        <path d="M31 13h8v7H24" />
+        <path d="M24 20v6" />
+        <path d="M19 26h10v7H19z" />
+        <path d="M24 33v8" />
+      </>
+    )
+  }
+  {
+    ime === 'napusci-in-dekorativni-elementi' && (
+      <>
+        <path d="M4 18 24 6l20 12" />
+        <path d="M4 18h40" />
+        <path d="M9 18v5h30v-5" />
+        <path d="M14 28h20" />
+        <path d="M14 35h20" />
+      </>
+    )
+  }
+  {
+    ime === 'svetovanje-in-izmere' && (
+      <>
+        <path d="M5 29 29 5l14 14L19 43z" />
+        <path d="M13 21l4 4" />
+        <path d="M19 15l4 4" />
+        <path d="M25 9l4 4" />
+      </>
+    )
+  }
+</svg>

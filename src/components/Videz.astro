@@ -1,0 +1,87 @@
+---
+/*
+  Auswahl des Erscheinungsbildes: Farbtoene und Strukturen.
+  Zeigt dem Besucher, dass er gestalten darf - das bindet staerker als Text.
+
+  TODO Fahrudin: bestaetigen, welche Strukturen und Granulationen ihr anbietet.
+  Die Farbfelder sind ausdruecklich nur Beispiele, keine Herstellerfarben.
+*/
+const odtenki = [
+  { ime: 'Bela', barva: '#f4f3ef' },
+  { ime: 'Kremna', barva: '#eee3cc' },
+  { ime: 'Peščena', barva: '#dcc9a6' },
+  { ime: 'Svetlo siva', barva: '#d7d6d1' },
+  { ime: 'Toplo siva', barva: '#bdb6ab' },
+  { ime: 'Olivna', barva: '#8c8e78' },
+  { ime: 'Opečna', barva: '#b0745a' },
+  { ime: 'Antracit', barva: '#3f4348' },
+];
+
+const strukture = [
+  {
+    naslov: 'Zaribana struktura',
+    opis: 'Najpogostejša izbira na enodružinskih hišah. Vidna zrnata površina, ki dobro skrije manjše neravnine.',
+  },
+  {
+    naslov: 'Zaglajena struktura',
+    opis: 'Bolj umirjena in gladka površina za sodobnejši videz. Zahteva zelo natančno pripravljeno podlago.',
+  },
+  {
+    naslov: 'Poudarki in detajli',
+    opis: 'Mozaični omet na soklu, obrobe okoli oken, napušči in dekorativni profili dajo fasadi dokončan videz.',
+  },
+];
+---
+
+<section id="videz" class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+  <div class="max-w-2xl">
+    <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">
+      Videz fasade izberete vi
+    </h2>
+    <p class="mt-4 text-lg text-grafit-700">
+      Toplotna izolacija je skrita v steni, videz pa je tisto, kar boste gledali
+      vsak dan. Odtenek, strukturo in detajle izberete sami &ndash; mi povemo, kaj
+      je na vašem objektu izvedljivo in kaj se bo dobro staralo.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+    {
+      odtenki.map((o) => (
+        <div class="border border-grafit-100 bg-white">
+          <div class="h-24 sm:h-28" style={`background-color: ${o.barva};`} aria-hidden="true" />
+          <p class="px-3 py-2.5 font-display text-sm font-bold tracking-[0.1em] text-grafit-800 uppercase">
+            {o.ime}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="mt-4 text-sm text-grafit-700/80">
+    Prikazani odtenki so zgolj primer. Končni odtenek izberete iz barvne lestvice
+    proizvajalca &ndash; na zaslonu namreč nikoli ne izgleda povsem enako kot na
+    objektu.
+  </p>
+
+  <div class="mt-12 grid gap-6 sm:grid-cols-3">
+    {
+      strukture.map((s) => (
+        <div class="border border-grafit-100 bg-grafit-50 p-6">
+          <div class="mb-4 h-1 w-10 bg-zlato-500" aria-hidden="true" />
+          <h3 class="font-display text-xl font-bold tracking-wide text-grafit-800 uppercase">
+            {s.naslov}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-grafit-700">{s.opis}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="mt-8 text-grafit-700">
+    Kateri zaključni omet je primeren za vašo hišo &ndash; silikatni, silikonski ali
+    akrilni &ndash; vam razložimo ob ogledu. Razlike smo opisali tudi med
+    <a href="/pogosta-vprasanja/" class="font-semibold text-zlato-600 underline">
+      pogostimi vprašanji</a>.
+  </p>
+</section>

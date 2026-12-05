@@ -1,0 +1,152 @@
+---
+/*
+  Querschnitt durch den Fassadenaufbau.
+  Macht sichtbar, was nach dem Verputzen niemand mehr sieht - und begruendet
+  damit den Preis. Greift den Slogan "Kakovost v vsakem sloju" wortwoertlich auf.
+
+  TODO Fahrudin: bestaetigen, dass die Reihenfolge und die Bezeichnungen zu
+  dem System passen, mit dem ihr arbeitet.
+*/
+import { podjetje } from '../data/podjetje';
+
+const sloji = [
+  {
+    naslov: 'Priprava podlage',
+    opis: 'Steno očistimo, pregledamo nosilnost in izravnamo večje neravnine.',
+    barva: '#3a3e45',
+    delez: 30,
+    vzorec: true,
+    pas: true,
+  },
+  {
+    naslov: 'Lepilna malta',
+    opis: 'Plošče nanesemo na lepilo po celotni površini in po robovih.',
+    barva: '#8d7c56',
+    delez: 4,
+    pas: true,
+  },
+  {
+    naslov: 'Izolacijska plošča',
+    opis: 'Debelino in vrsto izolacije izberemo glede na objekt in vaš cilj.',
+    barva: '#e9e7e1',
+    delez: 38,
+    pas: true,
+  },
+  {
+    naslov: 'Mehansko sidranje',
+    opis: 'Plošče dodatno pritrdimo s sidri, da jih veter ne more odtrgati.',
+    barva: '#6f6346',
+    delez: 0,
+    pas: false,
+  },
+  {
+    naslov: 'Armirni omet z mrežico',
+    opis: 'Mrežica prevzame napetosti v ometu in prepreči kasnejše razpoke.',
+    barva: '#cfccc4',
+    delez: 11,
+    pas: true,
+  },
+  {
+    naslov: 'Osnovni premaz',
+    opis: 'Poveže armirni sloj z zaključnim ometom in izenači vpojnost.',
+    barva: '#b9b3a6',
+    delez: 6,
+    pas: true,
+  },
+  {
+    naslov: 'Zaključni sloj',
+    opis: 'Struktura in barva po vaši izbiri. Edini sloj, ki ga boste videli.',
+    barva: '#c9a24a',
+    delez: 11,
+    pas: true,
+  },
+];
+
+const pasovi = sloji.filter((s) => s.pas);
+---
+
+<section id="sloji" class="tekstura bg-grafit-900 py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="max-w-2xl">
+      <h2 class="crta font-display text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl">
+        Kakovost v vsakem sloju
+      </h2>
+      <p class="mt-4 text-lg text-grafit-100">
+        Dobra fasada ni barva na steni, ampak sistem sedmih slojev. Ko je fasada
+        končana, vidite samo zadnjega &ndash; vzdrži pa toliko, kolikor dobro so
+        narejeni vsi pod njim.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+      <!-- Querschnitt: Mauer links, Schlussbeschichtung rechts -->
+      <div class="border border-white/10 bg-grafit-800 p-5 sm:p-7">
+        <div class="relative flex h-60 overflow-hidden sm:h-80" aria-hidden="true">
+          {
+            pasovi.map((s) => (
+              <div
+                class="relative h-full"
+                style={`flex: 0 0 ${s.delez}%; background-color: ${s.barva};`}
+              >
+                {s.vzorec && <div class="tekstura absolute inset-0" />}
+              </div>
+            ))
+          }
+
+          <!-- Sidra: greifen durch die Daemmplatte in die Wand -->
+          <div
+            class="absolute top-[26%] left-[26%] h-[3px] w-[38%]"
+            style="background-color: #6f6346;"
+          >
+          </div>
+          <div
+            class="absolute top-[26%] left-[63%] h-3 w-[7px] -translate-y-1/2"
+            style="background-color: #6f6346;"
+          >
+          </div>
+          <div
+            class="absolute top-[68%] left-[26%] h-[3px] w-[38%]"
+            style="background-color: #6f6346;"
+          >
+          </div>
+          <div
+            class="absolute top-[68%] left-[63%] h-3 w-[7px] -translate-y-1/2"
+            style="background-color: #6f6346;"
+          >
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-between font-display text-xs tracking-[0.16em] text-grafit-100/60 uppercase">
+          <span>Obstoječa stena</span>
+          <span>Zunaj</span>
+        </div>
+      </div>
+
+      <!-- Beschriftung -->
+      <ol class="divide-y divide-white/10 border-y border-white/10">
+        {
+          sloji.map((s, i) => (
+            <li class="flex gap-4 py-4">
+              <span
+                class="mt-1 h-7 w-7 shrink-0 border border-white/20"
+                style={`background-color: ${s.barva};`}
+                aria-hidden="true"
+              />
+              <div>
+                <h3 class="font-display text-base font-bold tracking-wide text-white uppercase">
+                  <span class="text-zlato-500">{i + 1}.</span> {s.naslov}
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-grafit-100/80">{s.opis}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p class="mt-10 text-grafit-100/70">
+      Pri ogledu objekta vam pokažemo, kateri sistem je za vašo hišo najbolj smiseln
+      &ndash; in zakaj. Brez obveznosti, {podjetje.obmocje}.
+    </p>
+  </div>
+</section>
