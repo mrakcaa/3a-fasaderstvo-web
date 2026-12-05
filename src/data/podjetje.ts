@@ -14,6 +14,15 @@ export const podjetje = {
 
 export const meni = [
   { naslov: 'Storitve', pot: '/#storitve' },
+  { naslov: 'Cenik', pot: '/cenik/' },
+  { naslov: 'Reference', pot: '/reference/' },
+  { naslov: 'O nas', pot: '/o-nas/' },
+  { naslov: 'Kontakt', pot: '/kontakt/' },
+];
+
+export const informacije = [
+  { naslov: 'Cenik', pot: '/cenik/' },
+  { naslov: 'Pogosta vprašanja', pot: '/pogosta-vprasanja/' },
   { naslov: 'Potek dela', pot: '/#potek' },
   { naslov: 'O nas', pot: '/o-nas/' },
   { naslov: 'Reference', pot: '/reference/' },

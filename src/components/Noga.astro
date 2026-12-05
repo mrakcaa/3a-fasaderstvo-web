@@ -1,11 +1,11 @@
 ---
-import { podjetje } from '../data/podjetje';
+import { podjetje, informacije } from '../data/podjetje';
 import { storitve } from '../data/storitve';
 ---
 
 <footer class="tekstura bg-grafit-900 py-12 text-grafit-100/70">
   <div class="mx-auto max-w-6xl px-4">
-    <div class="grid gap-8 sm:grid-cols-3">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <p class="font-display text-xl font-bold tracking-wide text-white uppercase">
           {podjetje.ime}
@@ -23,6 +23,21 @@ import { storitve } from '../data/storitve';
               <li>
                 <a href={`/${s.slug}/`} class="transition hover:text-zlato-400">
                   {s.kratko}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-display font-bold tracking-[0.1em] text-white uppercase">Informacije</p>
+        <ul class="mt-3 space-y-1.5 text-sm">
+          {
+            informacije.map((i) => (
+              <li>
+                <a href={i.pot} class="transition hover:text-zlato-400">
+                  {i.naslov}
                 </a>
               </li>
             ))

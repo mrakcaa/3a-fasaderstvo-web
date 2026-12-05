@@ -78,3 +78,12 @@ ganz Slowenien.
 - Vor jeder größeren Änderung kurz den Plan nennen.
 - Nach jeder Änderung npm run build ausführen und Fehler beheben.
 - In kleinen Schritten arbeiten und nach jedem Schritt committen.
+
+## Wettbewerb
+- Referenzseite des Mitbewerbers: fasaderstvo-oblak.si (23 Seiten, Unterseite
+  je Thema, starker Ratgeber-Bereich, Kundenstimmen, EKO sklad, Preisliste).
+- Struktur und Themenauswahl dürfen wir uns dort abschauen, Texte und vor
+  allem Zahlen nicht. Seine Preise liegen als interne Notiz in
+  inhalt/konkurenca-oblak-cenik.md und gehören nicht auf die Website.
+- Offene Fragen an den Inhaber: eigene m2-Preise, Gerüstsatz, Systemgarantie,
+  MwSt.-Satz, EKO sklad (Antragshilfe ja/nein), Thermografie, Fensterbänke.
