@@ -1,0 +1,55 @@
+---
+/*
+  Vorher/Nachher nebeneinander. Bewusst kein Schieberegler: die beiden
+  Aufnahmen stehen nicht im gleichen Winkel, ein Regler wuerde kaputt wirken.
+*/
+import { Image } from 'astro:assets';
+import { prejPotem } from '../data/projekti';
+
+interface Props {
+  svetlo?: boolean;
+}
+const { svetlo = true } = Astro.props;
+const okvir = svetlo ? 'bg-white border-grafit-100' : 'bg-grafit-900 border-white/10';
+const naslovBarva = svetlo ? 'text-grafit-800' : 'text-white';
+const besediloBarva = svetlo ? 'text-grafit-700' : 'text-grafit-100/85';
+---
+
+<div class={`border p-6 sm:p-9 ${okvir}`}>
+  <h3 class={`font-display text-2xl font-bold tracking-wide uppercase sm:text-3xl ${naslovBarva}`}>
+    {prejPotem.naslov}
+  </h3>
+  <p class={`mt-3 max-w-3xl ${besediloBarva}`}>{prejPotem.besedilo}</p>
+
+  <div class="mt-7 grid gap-5 sm:grid-cols-2">
+    <figure>
+      <div class="relative">
+        <Image
+          src={prejPotem.prej.slika}
+          alt={prejPotem.prej.alt}
+          widths={[480, 800]}
+          sizes="(min-width: 640px) 46vw, 92vw"
+          class="aspect-[4/3] w-full object-cover"
+        />
+        <span class="absolute top-0 left-0 bg-grafit-900/90 px-4 py-2 font-display text-sm font-bold tracking-[0.16em] text-white uppercase">
+          Prej
+        </span>
+      </div>
+    </figure>
+
+    <figure>
+      <div class="relative">
+        <Image
+          src={prejPotem.potem.slika}
+          alt={prejPotem.potem.alt}
+          widths={[480, 800]}
+          sizes="(min-width: 640px) 46vw, 92vw"
+          class="aspect-[4/3] w-full object-cover"
+        />
+        <span class="absolute top-0 left-0 bg-zlato-500 px-4 py-2 font-display text-sm font-bold tracking-[0.16em] text-grafit-900 uppercase">
+          Potem
+        </span>
+      </div>
+    </figure>
+  </div>
+</div>

@@ -3,29 +3,39 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Drobtinice from '../components/Drobtinice.astro';
 import Cta from '../components/Cta.astro';
-import objekt01 from '../assets/objekt-01.jpg';
+import PrejPotem from '../components/PrejPotem.astro';
+import { projekti } from '../data/projekti';
 import { podjetje } from '../data/podjetje';
 
 const naslovStrani = 'Reference | 3A FASADERSTVO d. o. o.';
 const opisStrani =
-  'Pogled na objekte, ki smo jih izvedli. Fasade, toplotna izolacija in sanacije po vsej Sloveniji.';
-
-// TODO: weitere Projektfotos vom Inhaber; je Projekt moeglichst Ort und Art der Arbeit
-const projekti = [
-  {
-    slika: objekt01,
-    naslov: 'Enodružinska hiša',
-    opis: 'Izvedena fasada na enodružinski hiši.',
-    alt: 'Enodružinska hiša z novo izdelano fasado',
-  },
-];
+  'Pogled na objekte, ki smo jih izvedli: fasade, toplotna izolacija, napušči in sanacije po vsej Sloveniji.';
 
 const shema = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Reference',
+    description: opisStrani,
     url: `${podjetje.spletnaStran}/reference/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Domov',
+        item: `${podjetje.spletnaStran}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Reference',
+        item: `${podjetje.spletnaStran}/reference/`,
+      },
+    ],
   },
 ];
 ---
@@ -38,13 +48,25 @@ const shema = [
         Reference
       </h1>
       <p class="mt-5 max-w-2xl text-lg text-grafit-100">
-        Pogled na objekte, ki smo jih izvedli {podjetje.obmocje}.
+        Objekti, ki smo jih izvedli {podjetje.obmocje}: enodružinske hiše,
+        novogradnje in večstanovanjske stavbe.
       </p>
     </div>
   </section>
 
+  <!-- Prej in potem: najmocnejsi dokaz -->
+  <section class="bg-grafit-50 py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <PrejPotem />
+    </div>
+  </section>
+
   <section class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <h2 class="crta font-display text-3xl font-bold tracking-tight text-grafit-800 uppercase sm:text-4xl">
+      Izvedeni objekti
+    </h2>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         projekti.map((p) => (
           <figure class="border border-grafit-100 bg-white">
@@ -52,27 +74,26 @@ const shema = [
               src={p.slika}
               alt={p.alt}
               widths={[480, 800]}
-              sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 92vw"
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
               class="aspect-[4/3] w-full object-cover"
             />
             <figcaption class="p-5">
-              <h2 class="font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
+              <h3 class="font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
                 {p.naslov}
-              </h2>
-              <p class="mt-1 text-sm text-grafit-700">{p.opis}</p>
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-grafit-700">{p.opis}</p>
             </figcaption>
           </figure>
         ))
       }
-
-      {
-        [1, 2].map(() => (
-          <div class="flex aspect-[4/3] items-center justify-center border-2 border-dashed border-grafit-100 bg-white text-center text-sm text-grafit-700/60">
-            Mesto za fotografijo projekta
-          </div>
-        ))
-      }
     </div>
+
+    <p class="mt-10 text-grafit-700">
+      Zbirko fotografij sproti dopolnjujemo. Če vas zanima objekt, podoben vašemu,
+      nas{' '}
+      <a href="/kontakt/" class="font-semibold text-zlato-600 underline">pokličite</a>
+      &ndash; povemo vam, kako smo se ga lotili.
+    </p>
   </section>
 
   <Cta />

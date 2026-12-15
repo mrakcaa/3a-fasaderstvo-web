@@ -1,7 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import objekt01 from '../assets/objekt-01.jpg';
+import objektHero from '../assets/objekt-02-hisa-krem.jpg';
+import { projekti } from '../data/projekti';
+import PrejPotem from '../components/PrejPotem.astro';
 import { storitve } from '../data/storitve';
 import { podjetje } from '../data/podjetje';
 import Obrazec from '../components/Obrazec.astro';
@@ -127,11 +129,11 @@ const shema = {
   <!-- Uvod: Foto traegt die Seite, Text liegt darauf -->
   <section class="relative overflow-hidden bg-grafit-900">
     <Image
-      src={objekt01}
-      alt="Enodružinska hiša z novo fasado, ki jo je izvedlo 3A fasaderstvo"
+      src={objektHero}
+      alt="Enodružinska hiša s končano fasado v krem barvi, ki jo je izvedlo 3A fasaderstvo"
       widths={[768, 1200, 1600]}
       sizes="100vw"
-      class="absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[65%_center]"
+      class="absolute inset-0 h-full w-full object-cover object-[62%_58%] sm:object-[50%_72%]"
       loading="eager"
       fetchpriority="high"
     />
@@ -267,27 +269,31 @@ const shema = {
       >
         Naši projekti
       </h2>
-      <p class="mt-3 max-w-2xl text-grafit-700">Pogled na objekte, ki smo jih izvedli.</p>
+      <p class="mt-3 max-w-2xl text-grafit-700">
+        Objekti, ki smo jih izvedli &ndash; od enodružinskih hiš do večstanovanjskih
+        stavb.
+      </p>
 
-      <div class="mt-10 grid gap-6 lg:grid-cols-3">
-        <figure class="border border-grafit-100 bg-white lg:col-span-2">
-          <Image
-            src={objekt01}
-            alt="Novo izdelana fasada na enodružinski hiši - pogled na celoten objekt"
-            widths={[640, 1000, 1400]}
-            sizes="(min-width: 1024px) 760px, 92vw"
-            class="aspect-[16/10] w-full object-cover"
-          />
-          <figcaption class="p-5">
-            <h3 class="font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
-              Enodružinska hiša
-            </h3>
-            <p class="mt-1 text-sm text-grafit-700">
-              Izdelava fasade s toplotno izolacijo in zaključnim slojem po izbiri
-              naročnika.
-            </p>
-          </figcaption>
-        </figure>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          projekti.slice(0, 5).map((p) => (
+            <figure class="border border-grafit-100 bg-white">
+              <Image
+                src={p.slika}
+                alt={p.alt}
+                widths={[480, 800]}
+                sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption class="p-5">
+                <h3 class="font-display text-lg font-bold tracking-wide text-grafit-800 uppercase">
+                  {p.naslov}
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-grafit-700">{p.opis}</p>
+              </figcaption>
+            </figure>
+          ))
+        }
 
         <div class="tekstura flex flex-col justify-between border border-grafit-100 bg-grafit-800 p-7">
           <div>
@@ -315,6 +321,10 @@ const shema = {
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="mt-10">
+        <PrejPotem />
       </div>
     </div>
   </section>

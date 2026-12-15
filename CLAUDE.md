@@ -46,10 +46,14 @@ ganz Slowenien.
 - Die Texte des Inhabers als Grundlage nehmen, sprachlich glätten,
   Aussagen aber nicht verändern.
 - Fotos für das Web optimieren (Astro Image), sinnvolle Alt-Texte.
-- Projektfotos: inhalt/fotos/. objekt-01 liegt nur als 548x319-Kopie vor
-  (stark komprimiert, vermutlich über WhatsApp geschickt); die Webfassung
-  ist hochgerechnet und bei 100 % weich. TODO: Originale direkt vom Handy
-  bzw. aus der Drohne nachliefern, mindestens 2000 px breit.
+- Projektfotos: inhalt/fotos/, gepflegt über src/data/projekti.ts.
+  Stand 15.12.2026 acht brauchbare Fotos (1600–2000 px), darunter ein
+  Vorher-Nachher-Paar (objekt-08: Rohbau → fertige Fassade).
+  objekt-01 (548x319, weich) ist nicht mehr auf der Seite, liegt nur noch
+  im Archiv.
+  Nicht verwendbar: inhalt/fotos/neuporabno/ – siehe LIESMICH.md dort.
+  TODO: zu jedem Objekt Ort und Umfang der Arbeiten erfragen; ohne diese
+  Angaben bleiben die Bildunterschriften allgemein und bringen wenig SEO.
 
 ## SEO
 - Eine eigene Seite pro Leistung (siehe Liste in podatki-podjetja.md).
@@ -103,6 +107,8 @@ Diese Inhalte stehen auf der Seite, muss Fahrudin aber fachlich bestätigen:
 ## Was der Startseite noch fehlt
 - Kundenstimmen: der stärkste Hebel überhaupt, darf aber nicht erfunden
   werden. Zwei bis drei echte Stimmen mit Vorname und Ort genügen.
-- Vorher-Nachher-Paare vom selben Objekt. Im Fassadenbau das Bild, das
-  am besten verkauft.
 - Teamfoto; solange es fehlt, steht dort das Zitat des Inhabers.
+- Eigenes Vorher-Foto vom gelben Haus (Napušči). Das gelieferte Vorher-Bild
+  ist ein Apple-Maps-Screenshot und darf nicht veröffentlicht werden.
+- Personen auf objekt-03 (zwei Mitarbeiter): deren Einverständnis für die
+  Veröffentlichung einholen.
