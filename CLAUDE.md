@@ -49,8 +49,10 @@ ganz Slowenien.
 - Projektfotos: inhalt/fotos/, gepflegt über src/data/projekti.ts.
   Stand 15.12.2026 acht brauchbare Fotos (1600–2000 px), darunter ein
   Vorher-Nachher-Paar (objekt-08: Rohbau → fertige Fassade).
-  objekt-01 (548x319, weich) ist nicht mehr auf der Seite, liegt nur noch
-  im Archiv.
+  objekt-01 (das Drohnenfoto, 548x319) ist auf Wunsch des Entwicklers
+  weiter das Hintergrundbild im Hero. Es ist hochgerechnet und bei 100 %
+  weich – TODO bleibt: Original aus der Drohne nachliefern, dann 1:1
+  austauschen, Bildausschnitt stimmt dann weiter.
   Nicht verwendbar: inhalt/fotos/neuporabno/ – siehe LIESMICH.md dort.
   TODO: zu jedem Objekt Ort und Umfang der Arbeiten erfragen; ohne diese
   Angaben bleiben die Bildunterschriften allgemein und bringen wenig SEO.

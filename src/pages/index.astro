@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import objektHero from '../assets/objekt-02-hisa-krem.jpg';
+import objektHero from '../assets/objekt-01.jpg';
 import { projekti } from '../data/projekti';
 import PrejPotem from '../components/PrejPotem.astro';
 import { storitve } from '../data/storitve';
@@ -130,10 +130,10 @@ const shema = {
   <section class="relative overflow-hidden bg-grafit-900">
     <Image
       src={objektHero}
-      alt="Enodružinska hiša s končano fasado v krem barvi, ki jo je izvedlo 3A fasaderstvo"
+      alt="Enodružinska hiša z novo fasado, ki jo je izvedlo 3A fasaderstvo"
       widths={[768, 1200, 1600]}
       sizes="100vw"
-      class="absolute inset-0 h-full w-full object-cover object-[62%_58%] sm:object-[50%_72%]"
+      class="absolute inset-0 h-full w-full object-cover object-[60%_42%] sm:object-[65%_center]"
       loading="eager"
       fetchpriority="high"
     />
