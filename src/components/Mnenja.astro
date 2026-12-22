@@ -1,0 +1,78 @@
+---
+/*
+  Kundenstimmen. Rendert bewusst gar nichts, solange keine echte Stimme
+  vorliegt - lieber kein Abschnitt als ein leerer oder ein erfundener.
+*/
+import { mnenja } from '../data/mnenja';
+
+interface Props {
+  sivo?: boolean;
+}
+const { sivo = false } = Astro.props;
+const ozadje = sivo ? 'bg-grafit-50' : 'bg-white';
+const kartica = sivo ? 'bg-white' : 'bg-grafit-50';
+
+const datumSlo = (d?: string) => {
+  if (!d) return null;
+  const [l, m, dan] = d.split('-');
+  return `${Number(dan)}. ${Number(m)}. ${l}`;
+};
+---
+
+{
+  mnenja.length > 0 && (
+    <section id="mnenja" class={`py-16 sm:py-20 ${ozadje}`}>
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="crta font-display text-4xl font-bold tracking-tight text-grafit-800 uppercase sm:text-5xl">
+          Kaj pravijo naročniki
+        </h2>
+        <p class="mt-3 max-w-2xl text-grafit-700">
+          Mnenja ljudi, ki so nam zaupali svoj dom.
+        </p>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {mnenja.map((m) => (
+            <figure class={`flex flex-col border border-grafit-100 p-6 ${kartica}`}>
+              <span
+                class="font-display text-5xl leading-none text-zlato-500"
+                aria-hidden="true"
+              >
+                &bdquo;
+              </span>
+
+              {m.ocena && (
+                <div
+                  class="mt-2 flex gap-1"
+                  role="img"
+                  aria-label={`Ocena ${m.ocena} od 5`}
+                >
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <span
+                      class={
+                        i < (m.ocena ?? 0) ? 'text-zlato-500' : 'text-grafit-100'
+                      }
+                      aria-hidden="true"
+                    >
+                      &#9733;
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <blockquote class="mt-3 grow text-grafit-700">{m.besedilo}</blockquote>
+
+              <figcaption class="mt-5 border-t border-grafit-100 pt-4 font-display text-sm font-bold tracking-[0.1em] text-grafit-800 uppercase">
+                {m.ime}, {m.kraj}
+                {m.datum && (
+                  <span class="mt-1 block font-sans text-xs font-normal tracking-normal text-grafit-700/70 normal-case">
+                    {datumSlo(m.datum)}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

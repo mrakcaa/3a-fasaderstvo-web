@@ -4,6 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import objektHero from '../assets/objekt-01.jpg';
 import { projekti } from '../data/projekti';
 import PrejPotem from '../components/PrejPotem.astro';
+import Mnenja from '../components/Mnenja.astro';
+import { shemaMnenj } from '../data/mnenja';
 import { storitve } from '../data/storitve';
 import { podjetje } from '../data/podjetje';
 import Obrazec from '../components/Obrazec.astro';
@@ -125,7 +127,7 @@ const shema = {
 };
 ---
 
-<Layout naslov={naslovStrani} opis={opisStrani} shema={[shema, shemaVprasanj]}>
+<Layout naslov={naslovStrani} opis={opisStrani} shema={[shema, shemaVprasanj, ...shemaMnenj(podjetje.ime)]}>
   <!-- Uvod: Foto traegt die Seite, Text liegt darauf -->
   <section class="relative overflow-hidden bg-grafit-900">
     <Image
@@ -415,6 +417,9 @@ const shema = {
       </div>
     </div>
   </section>
+
+  <!-- Mnenja naročnikov (prikaže se šele, ko so vnesena) -->
+  <Mnenja />
 
   <!-- O nas -->
   <section id="o-nas" class="tekstura bg-grafit-800 py-16 sm:py-20">
