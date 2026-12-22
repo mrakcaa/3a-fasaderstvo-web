@@ -70,8 +70,13 @@ TODO: sobald das Profil steht, Link in den Fußbereich der Website.
 Die Zitate kommen in src/data/mnenja.ts. Solange dort nichts steht,
 erscheint auf der Website kein Abschnitt – es geht also nichts
 Halbfertiges online. Mit den Stimmen erscheinen sie auf der Startseite
-und auf der Referenzseite, und bei Sternebewertungen zusätzlich als
-Review-Schema für Google.
+und auf der Referenzseite.
+
+Kein Review-Schema: Google zeigt keine Sterne für Bewertungen, die ein
+Betrieb über sich selbst auf der eigenen Seite zeigt – weder selbst
+eingetragen noch per Widget. Die Sterne erscheinen im
+Google-Unternehmensprofil. Auf der Website wirken die Stimmen für
+Besucher, nicht für die Suche.
 
 Erfundene Stimmen kommen nicht auf die Seite. Das ist in Slowenien
 unlautere Werbung, und erfundene Bewertungen fallen fast immer auf.

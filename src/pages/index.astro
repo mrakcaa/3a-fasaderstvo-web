@@ -5,7 +5,6 @@ import objektHero from '../assets/objekt-01.jpg';
 import { projekti } from '../data/projekti';
 import PrejPotem from '../components/PrejPotem.astro';
 import Mnenja from '../components/Mnenja.astro';
-import { shemaMnenj } from '../data/mnenja';
 import { storitve } from '../data/storitve';
 import { podjetje } from '../data/podjetje';
 import Obrazec from '../components/Obrazec.astro';
@@ -127,7 +126,7 @@ const shema = {
 };
 ---
 
-<Layout naslov={naslovStrani} opis={opisStrani} shema={[shema, shemaVprasanj, ...shemaMnenj(podjetje.ime)]}>
+<Layout naslov={naslovStrani} opis={opisStrani} shema={[shema, shemaVprasanj]}>
   <!-- Uvod: Foto traegt die Seite, Text liegt darauf -->
   <section class="relative overflow-hidden bg-grafit-900">
     <Image
