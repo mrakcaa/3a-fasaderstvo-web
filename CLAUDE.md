@@ -107,8 +107,12 @@ Diese Inhalte stehen auf der Seite, muss Fahrudin aber fachlich bestätigen:
   Fahrudin Coralic – Schreibweise des Nachnamens prüfen (Čoralić?).
 
 ## Was der Startseite noch fehlt
-- Kundenstimmen: der stärkste Hebel überhaupt, darf aber nicht erfunden
-  werden. Zwei bis drei echte Stimmen mit Vorname und Ort genügen.
+- Kundenstimmen: Technik steht (src/data/mnenja.ts, Mnenja.astro,
+  Review-Schema). Die Liste ist leer, deshalb erscheint auf der Seite
+  noch kein Abschnitt. TODO Fahrudin: zwei bis drei echte Stimmen
+  einholen, Vorlagen in inhalt/mnenja-prosnja.md.
+- Google-Unternehmensprofil fehlt komplett. Kostenlos, wirkt stärker als
+  Bewertungen auf der eigenen Seite. Danach Link in die Fußzeile.
 - Teamfoto; solange es fehlt, steht dort das Zitat des Inhabers.
 - Eigenes Vorher-Foto vom gelben Haus (Napušči). Das gelieferte Vorher-Bild
   ist ein Apple-Maps-Screenshot und darf nicht veröffentlicht werden.
