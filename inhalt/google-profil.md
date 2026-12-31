@@ -23,7 +23,7 @@ da ist: beanspruchen statt neu anlegen, sonst gibt es Doppeleinträge.
 
 ### Name
 ```
-3A FASADERSTVO d.o.o.
+3A FASADERSTVO d. o. o.
 ```
 Genau so, wie der Betrieb heißt. **Keine Zusätze** wie „fasade
 Slovenija" oder „najboljše fasade" – das ist der häufigste Grund für
@@ -68,7 +68,7 @@ sobota, nedelja   zaprto
 Google erlaubt bis zu 750 Zeichen. Dieser Text liegt darunter.
 
 ```
-3A FASADERSTVO d.o.o. je družinsko podjetje za izdelavo fasad s sedežem
+3A FASADERSTVO d. o. o. je družinsko podjetje za izdelavo fasad s sedežem
 v Škofji Loki. Delujemo po vsej Sloveniji.
 
 Izvajamo izdelavo novih fasad, toplotno in zvočno izolacijo, obnovo in
@@ -134,3 +134,37 @@ Postkarte dauert ein bis zwei Wochen.
 Keine Bewertungen kaufen und keine von Bekannten schreiben lassen, die
 nie Kunden waren. Google erkennt Muster und sperrt dann das ganze
 Profil – nicht nur die Bewertung.
+
+---
+
+## Schreibweise des Namens
+
+Überall dieselbe verwenden – Google, Website, Rechnungen, Facebook,
+Fahrzeugbeschriftung. Google gleicht den Namen mit anderen Quellen ab;
+uneinheitliche Schreibweisen schwächen das Profil.
+
+Auf der Website steht durchgehend `3A FASADERSTVO d. o. o.`
+(mit Leerzeichen, so schreibt es die slowenische Rechtschreibung).
+
+TODO Fahrudin: im AJPES-Register nachsehen, wie der Name dort genau
+eingetragen ist. Falls dort `d.o.o.` ohne Leerzeichen steht, ziehen wir
+die Website nach – nicht umgekehrt.
+
+### Erlaubte Varianten für das Google-Profil
+```
+3A FASADERSTVO d. o. o.     ← Registerschreibweise
+3A Fasaderstvo              ← ohne Rechtsform, wenn er so auftritt
+```
+
+### Nicht erlaubt
+```
+3A Fasaderstvo – fasade in toplotna izolacija
+3A Fasaderstvo Slovenija
+3A Fasaderstvo Škofja Loka
+```
+Solche Zusätze sind der häufigste Grund für eine Sperrung, und
+Mitbewerber melden sie.
+
+Ausnahme: Wenn auf dem Transporter, den Rechnungen und der Website
+wirklich durchgehend ein Zusatz steht, ist das der echte Name und darf
+ins Profil. Das muss aber überall gleich sein, nicht nur bei Google.
